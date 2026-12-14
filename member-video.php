@@ -1,0 +1,3 @@
+<?php
+require_once __DIR__.'/private/members.php';
+try{$db=db();$u=muser($db);if(!$u)out(['error'=>'Entre novamente para assistir.'],401);$membership=mmembership($db,$u['email']);if(!mactive($membership))out(['error'=>'Acesso pendente ou expirado.'],403);$q=$db->prepare('SELECT id,title,category,description,video_url FROM nato_member_videos WHERE id=? AND active=1');$q->execute([(int)($_GET['id']??0)]);$v=$q->fetch(PDO::FETCH_ASSOC);if(!$v)out(['error'=>'Vídeo indisponível.'],404);session_write_close();out(['video'=>$v]);}catch(Throwable $e){out(['error'=>'Não foi possível carregar o vídeo.'],503);}

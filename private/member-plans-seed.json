@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Acesso mensal",
+    "description": "Todos os vídeos liberados por 30 dias.",
+    "price": 49.9,
+    "period": "por mês",
+    "days": 30,
+    "order": 1,
+    "active": true,
+    "highlight": false
+  },
+  {
+    "name": "Acesso trimestral",
+    "description": "Três meses de acesso com economia no valor.",
+    "price": 129.9,
+    "period": "3 meses",
+    "days": 90,
+    "order": 2,
+    "active": true,
+    "highlight": true
+  },
+  {
+    "name": "Acesso anual",
+    "description": "Um ano inteiro de conteúdo e atualizações.",
+    "price": 349.9,
+    "period": "12 meses",
+    "days": 365,
+    "order": 3,
+    "active": true,
+    "highlight": false
+  }
+]

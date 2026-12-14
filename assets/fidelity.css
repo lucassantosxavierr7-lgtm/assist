@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Medidas, cores e movimentos conferidos na referência pública. */
+body.public-site{background:#05070a;color:#e0e6ed;font-family:Inter,Arial,sans-serif;font-size:16px;isolation:isolate}
+.public-site .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#05070a}
+.public-site .ambient-grid{position:absolute;inset:0;background-image:linear-gradient(#00d4ff13 1px,transparent 1px),linear-gradient(90deg,#00d4ff13 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(85% 70% at 50% 30%,#000 35%,transparent 100%);opacity:.7;animation:gridDrift 20s linear infinite}
+.public-site .ambient-glow{position:absolute;top:-192px;left:50%;width:860px;height:560px;transform:translateX(-50%);border-radius:50%;background:#0057ff40;filter:blur(140px)}
+.public-site .ambient-glow-secondary{position:absolute;top:33%;right:-160px;width:440px;height:440px;border-radius:50%;background:#00d4ff1f;filter:blur(130px);animation:pulseGlow 9s ease-in-out infinite}
+.public-site .ambient-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 30%,#05070a 88%)}
+.public-site .wrap{max-width:1280px;padding-left:20px;padding-right:20px}
+.public-site header{background:#05070acc;border-bottom:1px solid #ffffff0f;backdrop-filter:blur(24px);padding-left:max(20px,calc((100% - 1240px)/2));padding-right:max(20px,calc((100% - 1240px)/2))}
+.public-site .eyebrow,.public-site .pill,.public-site nav a,.public-site .brand small,.public-site .brand-meta,.public-site .tags,.public-site .ticker,.public-site .secondary{font-family:'JetBrains Mono',monospace}
+.public-site .eyebrow{font-size:11px;letter-spacing:.4em;color:#00d4ff;line-height:1.5;font-weight:400}
+.public-site h2{font-family:Michroma,Arial,sans-serif;font-size:36px;line-height:1.25;letter-spacing:0;color:#fff;font-weight:400}
+.public-site .section>h2 span{color:inherit}
+.public-site .section{padding-top:96px;padding-bottom:96px}
+.public-site p{color:#e0e6ed99}
+.public-site .section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.public-site .section-heading .eyebrow{margin:0 0 16px}
+.public-site .section-heading h2{margin:0}
+.public-site .section-heading>p{max-width:384px;flex:0 1 384px;font-size:15px;line-height:1.625;margin:0}
+.public-site .brands{margin-top:48px;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.public-site #notice:empty{display:none}
+.public-site .brand-reveal{height:100%;min-width:0}
+.public-site .brand{width:100%;height:100%;min-height:143.5px;padding:20px;border:1px solid #ffffff14;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(158deg,#ffffff0d,#ffffff03);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s,background .4s;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.public-site .brand-top,.public-site .brand-meta{position:relative;display:flex;align-items:center;justify-content:space-between}
+.public-site .brand small{font-size:9px;letter-spacing:.3em;color:#ffffff4d;line-height:1.5}
+.public-site .brand-dot{display:block;width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 14px var(--brand)}
+.public-site .brand-bottom{position:relative;margin-top:36px}
+.public-site .brand strong{display:block;font-family:Michroma,Arial,sans-serif;font-size:20px;font-weight:400;line-height:1.25;color:#fff;margin:0;transition:color .3s,text-shadow .3s}
+.public-site .brand-meta{margin-top:10px}
+.public-site .brand-meta span{font-size:9px;line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:#ffffff59}
+.public-site .brand-meta svg{width:14px;height:14px;color:#ffffff40;transition:transform .3s}
+.public-site .brand .scan{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+.public-site .brand .scan:after{content:'';background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--brand) 26%,transparent),transparent);width:48%;position:absolute;top:-10%;bottom:-10%;transform:translateX(-160%)}
+.public-site .brand:hover,.public-site .brand:focus-visible{border-color:color-mix(in srgb,var(--brand) 60%,transparent);background:linear-gradient(158deg,color-mix(in srgb,var(--brand) 12%,transparent),#ffffff03);box-shadow:0 26px 60px -32px var(--brand),inset 0 0 0 1px color-mix(in srgb,var(--brand) 22%,transparent);transform:translateY(-6px)}
+.public-site .brand:hover strong{color:#fff;text-shadow:0 0 26px var(--brand)}
+.public-site .brand:hover .scan:after,.public-site .brand:focus-visible .scan:after{animation:scanSweep .95s ease-out}
+.public-site .brand:hover .brand-meta svg{transform:translateX(4px)}
+.public-site.motion-ready .reveal{opacity:0;will-change:opacity,transform;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transform:translateY(26px)}
+.public-site.motion-ready .reveal.is-visible{opacity:1;transform:none}
+.public-site .hero:before{display:none}
+.public-site .hero{min-height:0;grid-template-columns:1.05fr .95fr;gap:40px;padding-top:64px;padding-bottom:80px}
+.public-site .hero h1{font-size:74px;line-height:.92;margin:28px 0 24px}
+.public-site .hero h1 small{font-size:36px;letter-spacing:.04em;line-height:1.1;margin-top:8px;background:linear-gradient(90deg,#00d4ff,#7fe9ff,#0057ff);background-clip:text;color:transparent}
+.public-site .hero p{font-size:17px;line-height:1.625;max-width:448px;color:#e0e6edb3;margin-bottom:32px}
+.public-site .hero .visual{max-width:458px;justify-self:center;width:100%;animation:floatY 7s ease-in-out infinite}
+.public-site .online{position:relative;font-size:9px;letter-spacing:.32em;padding:6px 12px;color:#00d4ff}
+.public-site .online-dot{position:relative;display:inline-block;width:6px;height:6px;background:#00ff94;border-radius:50%;margin-right:8px}
+.public-site .online-dot:before{content:'';position:absolute;inset:0;border-radius:50%;background:#00ff94;animation:natoPing 1s cubic-bezier(0,0,.2,1) infinite}
+.public-site .ticker{font-size:10px;letter-spacing:.28em;color:#e0e6ed4d;border-color:#ffffff0f}
+.public-site .ticker div{display:flex;width:max-content;animation:natoTicker 36s linear infinite}
+.public-site .ticker span{flex:none;padding-right:40px}
+.public-site dialog[open]{animation:panelEnter .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes gridDrift{from{background-position:0 0}to{background-position:0 56px}}
+@keyframes pulseGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes scanSweep{from{transform:translateX(-160%)}to{transform:translateX(260%)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes natoPing{75%,100%{transform:scale(2);opacity:0}}
+@keyframes natoTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes panelEnter{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:1023px){.public-site .brands{grid-template-columns:repeat(3,minmax(0,1fr))}.public-site header nav{display:none}.public-site .hero h1{font-size:62px}.public-site .hero h1 small{font-size:30px}.public-site .hero{gap:28px}}
+@media(max-width:767px){.public-site .hero{grid-template-columns:1fr}.public-site .hero .visual{max-width:420px}.public-site .section-heading{flex-direction:column;align-items:flex-start;gap:16px}.public-site .section-heading>p{flex:auto}.public-site h2{font-size:26px}}
+@media(max-width:639px){.public-site .section{padding-top:64px;padding-bottom:64px}.public-site .brands{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px;gap:12px}.public-site .brand strong{font-size:17px}.public-site h2{font-size:24px}.public-site .brand{min-height:143px}.public-site .hero{padding-top:40px;padding-bottom:56px}.public-site .hero h1{font-size:15vw}.public-site .hero h1 small{font-size:7.4vw}.public-site .section-heading .eyebrow{letter-spacing:.3em}.public-site .hero .visual{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.public-site *, .public-site *:before,.public-site *:after{animation:none!important;transition:none!important}.public-site.motion-ready .reveal{opacity:1;transform:none}}

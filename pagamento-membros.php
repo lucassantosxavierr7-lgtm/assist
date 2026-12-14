@@ -1,0 +1,6 @@
+<?php
+// Ponte sem sessão: preserva o cookie SameSite=Strict no retorno externo do checkout.
+header('Cache-Control: no-store');header('Referrer-Policy: no-referrer');header('X-Content-Type-Options: nosniff');
+$allowed=['order','token','order_nsu','transaction_nsu','slug'];$query=[];foreach($allowed as $key)if(isset($_GET[$key])&&is_string($_GET[$key])&&strlen($_GET[$key])<=200)$query[$key]=$_GET[$key];
+$target='confirmar-pagamento-membros.php?'.http_build_query($query);
+?><!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Confirmando pagamento — NATO</title><link rel="stylesheet" href="assets/members.css?v=2"></head><body><main class="m-wrap narrow"><div class="m-panel m-center"><h1 style="font-size:22px">Confirmando seu pagamento</h1><p>Estamos consultando a InfinitePay para liberar seu acesso.</p><a class="m-btn primary" href="<?=htmlspecialchars($target,ENT_QUOTES,'UTF-8')?>">Continuar</a></div></main><script>const q=new URLSearchParams(location.search),clean=new URLSearchParams();for(const k of ['order','token','order_nsu','transaction_nsu','slug']){const v=q.get(k);if(v&&v.length<=200)clean.set(k,v)}location.replace('confirmar-pagamento-membros.php?'+clean.toString());</script></body></html>
